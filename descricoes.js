@@ -146,7 +146,7 @@ const DESCRICOES = {
     "Detergente ácido para limpeza semanal de equipamentos de ordenha. Remove depósitos minerais e incrustações que o uso diário não elimina.",
   "Limpa Tudo Amônia|ATTIVO":
     "Fórmula com amônia para limpeza eficiente de pisos, azulejos e superfícies resistentes. Remove sujeiras incrustadas com facilidade.",
-  "Solupan|ATTIVO":
+  "Solupam|ATTIVO":
     "Produto concentrado de limpeza pesada para pisos e superfícies, muito bom para limpar graxa e óleo. Altamente eficaz na remoção de sujeiras incrustadas em ambientes industriais.",
 
   // ── INDUSTRIAL · HEBROM ──
@@ -156,7 +156,7 @@ const DESCRICOES = {
     "Detergente profissional com cloro ativo para sanitização de equipamentos e superfícies industriais. Alto padrão de higiene, alto poder de espumação e poderoso no clareamento de superfícies.",
   "Detergente Amoniacal Concentrado|HEBROM":
     "Fórmula concentrada com amônia para limpeza pesada de pisos industriais, galpões e superfícies com alta resistência a sujeiras. Indicado para lavar roupas de mecânico, com alto poder desengordurante.",
-  "Solupan|HEBROM":
+  "Solupam|HEBROM":
     "Produto concentrado de limpeza pesada para pisos e superfícies, muito bom para limpar graxa e óleo. Altamente eficaz na remoção de sujeiras incrustadas em ambientes industriais.",
 
   // ── INDUSTRIAL · SÃO PAULO ──
@@ -172,9 +172,9 @@ const DESCRICOES = {
   // ── AUTOMOTIVO ──
   "Shampoo Lava Carros com Cera|ATTIVO":
     "Remove sujeira da lataria e protege a pintura com cera líquida. Alta espumação e rendimento superior para lavagem externa do veículo, com brilho garantido.",
-  "Shampoo Lava Carros|HEBROM":
+  "Shampoo Lava Carros com Cera|HEBROM":
     "Fórmula HEBROM com alta espumação para lavagem completa de veículos. Remove sujeira pesada e deixa a lataria brilhante e protegida.",
-  "Shampoo Automotivo|SÃO PAULO":
+  "Shampoo Lava Carros com Cera|SÃO PAULO":
     "Shampoo específico com cera em sua composição para lavagem de veículos. Remove sujeiras, poeira e resíduos da lataria sem danificar a pintura. Alta espumação e rendimento.",
 
   // ── KITS (as 3 marcas usam as mesmas frases) ──
