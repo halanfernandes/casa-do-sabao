@@ -526,20 +526,36 @@ function renderDestaques(ids, comPosicao) {
   atualizarCarrinho(); // mantém as quantidades já escolhidas
 }
 
+// Padroniza o nome para comparar vendas antigas e novas
+// (ex.: "HEBRON 5Lts" na planilha = "HEBROM 5 L" no catálogo)
+const chaveProduto = (t) =>
+  String(t)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/hebron/g, "hebrom")
+    .replace(/solupan/g, "solupam")
+    .replace(/lts\b/g, "l")
+    .replace(/[^a-z0-9%]/g, "");
+
 // Busca o ranking no Apps Script (só nomes de produtos, sem quantidades)
 async function carregarMaisVendidos() {
   if (!URL_PLANILHA || URL_PLANILHA.startsWith("COLE_AQUI")) return;
   try {
     const resp = await fetch(`${URL_PLANILHA}?acao=ranking`);
     const dados = await resp.json();
+    console.log("Ranking recebido:", dados);
+
     const porRotulo = {};
     Object.entries(PRODUTOS).forEach(([id, p]) => {
-      porRotulo[`${p.nome} ${p.marca} ${p.vol}`] = id;
+      porRotulo[chaveProduto(`${p.nome} ${p.marca} ${p.vol}`)] = id;
     });
-    const ids = (dados.ranking || [])
-      .map((rotulo) => porRotulo[rotulo])
-      .filter((id) => id && PRODUTOS[id].preco !== null)
-      .slice(0, QTD_DESTAQUES);
+
+    const encontrados = (dados.ranking || [])
+      .map((rotulo) => porRotulo[chaveProduto(rotulo)])
+      .filter((id) => id && PRODUTOS[id].preco !== null);
+    const ids = [...new Set(encontrados)].slice(0, QTD_DESTAQUES);
+
     // só usa o ranking se tiver produtos suficientes; senão mantém a reserva
     if (ids.length >= QTD_DESTAQUES) renderDestaques(ids, true);
   } catch (err) {
